@@ -1,0 +1,2 @@
+recursive-include octoprint_bedramp/static *
+recursive-include octoprint_bedramp/templates *
