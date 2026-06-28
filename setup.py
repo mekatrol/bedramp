@@ -8,7 +8,6 @@ setup(
     package_data={
         "octoprint_bedramp": [
             "static/js/*.js",
-            "templates/*.jinja2",
         ],
     },
     install_requires=["OctoPrint"],

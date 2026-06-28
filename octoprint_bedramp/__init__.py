@@ -8,7 +8,6 @@ from flask import jsonify
 class BedRampPlugin(
     octoprint.plugin.StartupPlugin,
     octoprint.plugin.AssetPlugin,
-    octoprint.plugin.TemplatePlugin,
     octoprint.plugin.SimpleApiPlugin,
 ):
     def __init__(self):
@@ -23,16 +22,10 @@ class BedRampPlugin(
             "js": ["js/bedramp.js"]
         }
 
-    def get_template_configs(self):
-        return [
-            {
-                "type": "tab",
-                "name": "Bed Ramp",
-                "template": "bedramp_tab.jinja2",
-            }
-        ]
-
     def is_api_adminonly(self):
+        return True
+
+    def is_api_protected(self):
         return True
 
     def get_api_commands(self):
